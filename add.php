@@ -8,20 +8,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error ="Please fill in all fields.";
         header("Location: add.php?success=0");
         
-    }else {
+    } else {
         $firstname = trim($_POST["firstname"]);
         $lastname = trim($_POST["lastname"]);
         
         $stmt = $pdo->prepare("INSERT INTO users (firstname, lastname) VALUES (?, ?)");
-    $stmt->execute([$_POST["firstname"], $_POST["lastname"]]);
-       
-    header("Location: add.php?success=1");
+        $stmt->execute([$_POST["firstname"], $_POST["lastname"]]);
+        
+        header("Location: add.php?success=1");
         
     }
-   
-    
-   
-
 }
 ?>
 <!DOCTYPE html>
@@ -40,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div class="card-body p-4 p-md-5">
                         <h1 class="h4 mb-4 text-center">Add New User</h1>
                         <form method="post" class="needs-validation" novalidate>
-                            <?php if (isset($_GET["success"]) && $_GET["success"] == 1): ?>
+                            <?php if (isset($_GET['success']) && $_GET["success"] == 1): ?>
                                 <div class="alert alert-success">User added successfully!</div>
                             <?php endif; ?>
-                            <?php if (isset($_GET["success"]) && $_GET["success"] == 0): ?>
-                                <div class="alert alert-danger">Failed to add user!</div>
+                            <?php if (isset($_GET['success']) && $_GET["success"] == 0): ?>
+                                <div class="alert alert-danger"><?= $error ?></div>
                             <?php endif; ?>
                             <div class="mb-3">
                                 <label for="firstname" class="form-label">First Name</label>
@@ -55,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 <input type="text" id="lastname" name="lastname" class="form-control" placeholder="Enter last name" required>
                             </div>
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-primary btn-lg">Save User</button>
+                                <button type="submit" class="btn btn-primary btn-lg">Add User</button>
                                 <button type="button" class="btn btn-secondary btn-lg mt-2" onclick="window.location.href='view.php'">View Users</button>
                             </div>
 
